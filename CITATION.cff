@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this audit harness, cite this repository and the original INTACT/SADL papers."
+title: "A Reproducibility Audit Harness for the Public INTACT and SADL Results"
+type: software
+authors:
+  - family-names: "xyl9q"
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/xyl9q/jepa-reproduction-audit"
+references:
+  - type: article
+    title: "INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models"
+    authors:
+      - family-names: Sun
+        given-names: Junhan
+      - family-names: Zhao
+        given-names: Hao
+      - family-names: Zhang
+        given-names: Guofeng
+    year: 2026
+  - type: article
+    title: "SADL: On the Demand-Supply Geometry of Representation Collapse"
+    authors:
+      - family-names: Sun
+        given-names: Junhan
+    year: 2026
+

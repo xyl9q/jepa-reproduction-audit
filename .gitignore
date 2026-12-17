@@ -1,0 +1,21 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+
+# Large or generated runtime state
+artifacts/
+upstream/
+runtime/
+results/runs/
+*.h5
+*.pt
+*.ckpt
+
+# Local secrets and overrides
+.env
+.env.*
+!.env.example
+

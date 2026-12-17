@@ -1,0 +1,16 @@
+{
+  "source": "zju3dv/SADL RESULTS.md at dc19e23622091251d84ce31cf69b6f8c9e5c493c",
+  "protocol": {
+    "evaluation_seeds": [0, 1, 42],
+    "episodes_per_seed": 100
+  },
+  "checkpoints": {
+    "intact/four_task/seed3072/reacher/direct": 93.0,
+    "intact/four_task/seed3072/reacher/guarded_a": 92.3,
+    "intact/single_task/seed3072/reacher/direct": 96.7,
+    "intact/single_task/seed3072/reacher/guarded_a": 96.7,
+    "lewm/four_task/seed3072/reacher/cem": 34.3,
+    "lewm/single_task/seed3072/reacher/cem": 85.7
+  }
+}
+

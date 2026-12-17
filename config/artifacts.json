@@ -1,0 +1,42 @@
+{
+  "upstream": {
+    "repository": "https://github.com/zju3dv/SADL.git",
+    "commit": "dc19e23622091251d84ce31cf69b6f8c9e5c493c"
+  },
+  "huggingface": {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156"
+  },
+  "datasets": {
+    "pusht": {
+      "path": "datasets/pusht_expert_train.h5",
+      "bytes": 46300921856,
+      "sha256": "b6ebd9ac94bbe9e383f6e7a9cd92d74e9aa665ea57b758ed3717b0ee7df8d4fb"
+    },
+    "cube": {
+      "path": "datasets/cube_single_expert.h5",
+      "bytes": 101942558720,
+      "sha256": "0664d507c4ff12009010644c9ae950836f954e700c172ccf22e7423af1a55625"
+    },
+    "reacher": {
+      "path": "datasets/reacher.h5",
+      "bytes": 98905882624,
+      "sha256": "85a7dddfa1801302abcb175a80a23bb69c78291dd977ce40d69aedcb9123da06"
+    },
+    "tworoom": {
+      "path": "datasets/tworoom.h5",
+      "bytes": 12775849984,
+      "sha256": "129a36aa93ea0de488d2bcc876e396de9e3907bf66c6aae6394e542ef6a6d623"
+    }
+  },
+  "checkpoint": {
+    "path_template": "checkpoints/{model}/{training}/seed{seed}/{task}",
+    "known_files": {
+      "checkpoints/intact/four_task/seed3072/reacher/weights_epoch_1.pt": {
+        "bytes": 36091315,
+        "sha256": "f380f5493d0ec06f75c6c74f95e02c21ee93ca6d2ff2cc8df28d015ee0b3f2d8"
+      }
+    }
+  }
+}
+
