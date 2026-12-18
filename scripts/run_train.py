@@ -87,6 +87,10 @@ def main() -> None:
         return
     log_path = output_dir / "console.log"
     env = os.environ.copy()
+    env.setdefault("HF_HOME", str(root / "cache" / "huggingface"))
+    env.setdefault("HF_XET_CACHE", str(root / "cache" / "huggingface" / "xet"))
+    env.setdefault("TORCH_HOME", str(root / "cache" / "torch"))
+    env.setdefault("XDG_CACHE_HOME", str(root / "cache"))
     with log_path.open("a", encoding="utf-8") as log:
         process = subprocess.Popen(command, cwd=upstream, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
         assert process.stdout is not None

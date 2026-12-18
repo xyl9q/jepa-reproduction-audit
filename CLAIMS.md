@@ -1,25 +1,37 @@
-# Claims ledger
+# Evidence and attribution ledger
 
-This ledger separates public evidence from interpretation. Update it when the
-announced post-SADL work is actually released.
+This file defines what the repository's labels mean. It is an attribution and
+evidence boundary, not an assessment of statements made by other researchers.
 
-| Claim | Status on 2026-12-18 | What this repository can test |
-|---|---|---|
-| Junhan Sun publicly said he had “completely solved JEPA” | Public social-media claim | Record the claim only; no technical conclusion |
-| The newly announced method solves JEPA in general | Not testable: no official paper, code, weights, or complete protocol was public when this repository was created | Nothing yet; an adapter is intentionally deferred |
-| SADL reduces representation collapse | Paper, official code, and released artifacts exist | Re-run official training cells and compare explicitly declared ablations when those protocols are available |
-| INTACT enables search-free control | Paper, official code, weights, and evaluation protocol exist | Evaluate released or newly trained checkpoints with the Direct planner and confirm that no candidate search was used |
-| A released checkpoint reaches the paper's reported success rate | Testable, but this is checkpoint verification rather than training reproduction | Run three seeds × 100 episodes using the pinned evaluator and dataset |
-| A fresh training run reaches the reported result | Testable with four GPUs and the original dataset | Run a pinned one-epoch cell, then evaluate the exported checkpoint |
+| Repository statement | Evidence status |
+|---|---|
+| The intent operator follows INTACT's shared local/goal input grammar and asymmetric gradient contract | Derived from the public INTACT method and code |
+| The bridge follows the public demand/supply relationship associated with SADL | Relationship is public; the compact capacity estimator in this repository is an independent implementation |
+| The default model has 18,205,473 parameters and is trained without pretraining or frozen components | Directly measured from this implementation |
+| 21 registered training runs completed | Supported by the published contracts, complete 100-epoch curves, and zero-failure matrix summary |
+| A metric is a held-out offline diagnostic | It was evaluated on the registered held-out HDF5 episodes; it is not a simulator success rate |
+| A result is closed-loop evidence | Reserved for a completed RoboTwin rollout evaluated by the task's success predicate |
+| This repository exactly reconstructs an unreleased method | Not claimed |
 
-## Evidence policy
+## Result labels
 
-- “Verified checkpoint” means evaluation of an author-provided weight file.
-- “Reproduced training” means starting from initialization under the recorded
-  training protocol and evaluating the resulting weight file.
-- A smoke run with fewer than 100 episodes per seed is labeled `smoke`, never
-  presented as a paper-level reproduction.
-- Third-party repositories such as `open_solved_jepa` and `Roll-JEPA` are
-  independent projects. Their results are not evidence for the unreleased
-  method.
+- **Training diagnostic:** a metric computed on minibatches from registered
+  training demonstrations.
+- **Offline held-out diagnostic:** a metric computed without simulator
+  interaction on registered held-out demonstration windows.
+- **Closed-loop result:** success/failure from simulator interaction under a
+  fixed reset and success predicate.
+- **Smoke:** an environment or pipeline check that is excluded from research
+  conclusions.
+- **Independent implementation:** a method built from public principles and
+  clearly identified design choices, not assumed to be source-identical to an
+  unavailable implementation.
 
+## Publication policy
+
+- Publish every registered seed, including failures.
+- Keep raw curves alongside aggregate tables.
+- Do not substitute offline action error or cosine for closed-loop success.
+- Do not label the experimental demand/supply estimator as official SADL.
+- Add new evidence as dated snapshots rather than silently replacing earlier
+  results.

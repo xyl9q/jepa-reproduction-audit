@@ -4,6 +4,11 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export JEPA_AUDIT_ROOT="${JEPA_AUDIT_ROOT:-/root/autodl-tmp/jepa-audit-runtime}"
 VENV_DIR="$JEPA_AUDIT_ROOT/.venv"
+export HF_HOME="${HF_HOME:-$JEPA_AUDIT_ROOT/cache/huggingface}"
+export HF_XET_CACHE="${HF_XET_CACHE:-$HF_HOME/xet}"
+export TORCH_HOME="${TORCH_HOME:-$JEPA_AUDIT_ROOT/cache/torch}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$JEPA_AUDIT_ROOT/cache}"
+export PIP_CACHE_DIR="${PIP_CACHE_DIR:-$JEPA_AUDIT_ROOT/cache/pip}"
 
 mkdir -p "$JEPA_AUDIT_ROOT"
 python3 -m venv --system-site-packages "$VENV_DIR"
@@ -17,4 +22,5 @@ echo
 echo "Setup complete. Activate with:"
 echo "  source '$VENV_DIR/bin/activate'"
 echo "  export JEPA_AUDIT_ROOT='$JEPA_AUDIT_ROOT'"
+echo "Runtime scripts route Hugging Face and Torch caches to the data disk automatically."
 

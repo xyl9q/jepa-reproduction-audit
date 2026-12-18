@@ -113,8 +113,13 @@ def main() -> None:
     print(shlex.join(command))
     if args.dry_run:
         return
+    env = os.environ.copy()
+    env.setdefault("HF_HOME", str(root / "cache" / "huggingface"))
+    env.setdefault("HF_XET_CACHE", str(root / "cache" / "huggingface" / "xet"))
+    env.setdefault("TORCH_HOME", str(root / "cache" / "torch"))
+    env.setdefault("XDG_CACHE_HOME", str(root / "cache"))
     with (output_dir / "console.log").open("w", encoding="utf-8") as log:
-        completed = subprocess.run(command, cwd=upstream, stdout=log, stderr=subprocess.STDOUT, env=os.environ.copy())
+        completed = subprocess.run(command, cwd=upstream, stdout=log, stderr=subprocess.STDOUT, env=env)
     if completed.returncode:
         tail = (output_dir / "console.log").read_text(encoding="utf-8", errors="replace")[-4000:]
         print(tail, file=sys.stderr)

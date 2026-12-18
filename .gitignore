@@ -10,6 +10,7 @@ artifacts/
 upstream/
 runtime/
 results/runs/
+research_runs/
 *.h5
 *.pt
 *.ckpt

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import shutil
 
@@ -82,7 +83,10 @@ def main() -> None:
     if not args.datasets and not args.checkpoint:
         parser.error("request at least one --datasets task or --checkpoint")
     cfg = load_config()
-    destination = runtime_root(args.root) / "artifacts"
+    root = runtime_root(args.root)
+    destination = root / "artifacts"
+    os.environ.setdefault("HF_HOME", str(root / "cache" / "huggingface"))
+    os.environ.setdefault("HF_XET_CACHE", str(root / "cache" / "huggingface" / "xet"))
     patterns, expected = requested_patterns(args, cfg)
     preflight(destination, expected)
     print("Patterns:")

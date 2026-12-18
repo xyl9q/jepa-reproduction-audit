@@ -1,0 +1,20 @@
+{
+  "task": "RoboTwin handover_block",
+  "train_episode_counts": [10, 12, 16],
+  "training_seeds": [47, 48, 49],
+  "primary_episode_count": 12,
+  "ablations": ["full", "no_sadl", "no_jepa", "goal_bc", "no_intent"],
+  "primary_metric": "closed-loop success on spatially held-out resets",
+  "secondary_metrics": [
+    "normalized action MAE",
+    "future-latent cosine",
+    "encoder and endpoint excitation capacity",
+    "camera-shift robustness"
+  ],
+  "claim_gates": {
+    "few_shot": "Report all 10/12/16-demo curves, not the best run",
+    "zero_shot_real": "Not claimed without a preregistered physical robot evaluation",
+    "interpretable": "Requires intervention tests and factor probes; a 2-D plot is insufficient",
+    "solved_jepa": "Never used as a conclusion from one task"
+  }
+}

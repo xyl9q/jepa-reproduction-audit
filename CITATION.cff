@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this audit harness, cite this repository and the original INTACT/SADL papers."
-title: "A Reproducibility Audit Harness for the Public INTACT and SADL Results"
+message: "If you use this study, cite this repository and the original INTACT, SADL, and RoboTwin work."
+title: "Intent-JEPA: An Independent Few-Shot RoboTwin Control Study"
 type: software
 authors:
   - family-names: "xyl9q"
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/xyl9q/jepa-reproduction-audit"
